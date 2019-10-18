@@ -1,0 +1,83 @@
+@startuml
+
+enum AudienceType{
+  Patient
+  HealthProfessional
+}
+
+class Definition {
+  html : string
+  text : string
+}
+
+enum RelatedResourceType {
+  DrugSummary
+  Summary
+  External
+  Term
+}
+
+interface RelatedResource {
+  Type: RelatedResourceType
+  Url: Url
+  Text: string
+}
+
+class Pronounciation {
+  Key: string
+  Audio: URL
+}
+
+enum MediaType {
+  Image
+  Video
+}
+
+interface Media {
+  Type: MediaType
+}
+
+class Image {
+  Ref: Url
+  Alt : string
+  Caption: string
+}
+Media <|-- Image
+
+enum HostingTypes {
+  youtube
+}
+
+class Video <<TODO>>{
+  Hosting: HostingTypes
+  UniqueId: string
+  Template: string
+  Language: ISO_WHATEVER
+  Audience: AudienceType
+  Title: string
+  Caption: string
+}
+Media <|-- Video
+
+
+class GlossaryTerm {
+  Id: long
+  Language: ISO_WHATEVER
+  Dictionary : string
+  Audience: AudienceType
+  TermName : string
+  Pronounciation : Pronounciation
+  Definition : Definition
+  RelatedResources : RelatedResource[]
+  Media : Media[]
+}
+
+Media <-right- GlossaryTerm
+RelatedResource <-left- GlossaryTerm
+Pronounciation <-left- GlossaryTerm
+Definition <-left- GlossaryTerm
+
+
+
+
+@enduml

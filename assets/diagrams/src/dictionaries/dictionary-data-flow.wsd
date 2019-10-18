@@ -1,0 +1,26 @@
+@startuml
+
+
+
+node CDR {
+
+}
+
+node ElasticSearch {
+  [glossary (index)]
+  [drug_dictionary (index)]
+}
+
+node DrugDictionary {
+  [drugdictionary/v1/term{id}]
+}
+
+node Glossary {
+  [glossary/v1/term{id}]
+}
+
+CDR -right-> ElasticSearch
+ElasticSearch -left-> Glossary
+ElasticSearch -left-> DrugDictionary
+
+@enduml
