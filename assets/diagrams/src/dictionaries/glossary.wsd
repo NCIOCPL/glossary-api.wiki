@@ -14,14 +14,31 @@ enum RelatedResourceType {
   DrugSummary
   Summary
   External
-  Term
+  GlossaryTerm
 }
 
 interface RelatedResource {
   Type: RelatedResourceType
+  Text: string
+}
+
+class LinkResource {
+  Type: RelatedResourceType
   Url: Url
   Text: string
 }
+RelatedResource <|-- LinkResource
+
+class GlossaryResource {
+  Type: RelatedResourceType.Term
+  id: int
+  dictionary: string
+  audience: string
+  '' This should be from our mapping rules.
+  prettyUrlName: string
+  text: string
+}
+RelatedResource <|-- GlossaryResource
 
 class Pronounciation {
   Key: string
@@ -48,12 +65,10 @@ enum HostingTypes {
   youtube
 }
 
-class Video <<TODO>>{
+class Video {
   Hosting: HostingTypes
   UniqueId: string
   Template: string
-  Language: ISO_WHATEVER
-  Audience: AudienceType
   Title: string
   Caption: string
 }
@@ -66,6 +81,7 @@ class GlossaryTerm {
   Dictionary : string
   Audience: AudienceType
   TermName : string
+  prettyUrlName: string
   Pronounciation : Pronounciation
   Definition : Definition
   RelatedResources : RelatedResource[]
