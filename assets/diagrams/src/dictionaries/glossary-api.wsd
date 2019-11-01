@@ -36,8 +36,8 @@ class TermsController {
   '' GET /glossary/v1/terms/search/{dictionary}/{audience}/{language}/{query}?matchType=begins&size=0&from=0&requestedFields=TermName,Pronunciation,Definition
   search(dictionary, audience, language, query, matchType=begins, size=0, from=0, requestedFields=['TermName']) : GlossaryResults
   
-  '' GET /glossary/v1/terms/expand/{letter/whatever}?size=0&from=0&requestedFields=TermName,Pronunciation,Definition
-  expand(dictionary, audience, language, letter/whatever, size=0, from=0, requestedFields=['TermName']) : GlossaryResults
+  '' GET /glossary/v1/terms/expand/{dictionary}/{audience}/{language}/{character}?size=0&from=0&requestedFields=TermName,Pronunciation,Definition
+  expand(dictionary, audience, language, character, size=0, from=0, requestedFields=['TermName']) : GlossaryResults
 
 }
 
