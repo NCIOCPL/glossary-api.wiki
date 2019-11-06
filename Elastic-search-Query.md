@@ -19,6 +19,22 @@
 
 # 2. auto complete 
 ## Begin with
+```
+
+{
+  "query": {
+    "bool" : {
+      "must" : 
+        [{"term" : { "language" : "es" }},
+        {"term" : { "dictionary" : "Term" }},
+        {"prefix" : {"term_name" : "cutáneo"}}
+      ]
+    }
+  }
+,"sort": ["term_name"]
+, "size": 10
+}
+```
 ## Contain
 ```
 
