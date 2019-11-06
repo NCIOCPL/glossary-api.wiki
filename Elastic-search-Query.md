@@ -5,6 +5,7 @@
         "term": { "first_letter": "m"}
     }
 ,"sort": ["term_name"]
+, "_source": ["term_id", "term_name", "definition","pretty_url_name"]
 , "size": 9999
 }
 
@@ -13,6 +14,7 @@
         "term": { "first_letter": "#"}
     }
 ,"sort": ["term_name"]
+, "_source": ["term_id", "term_name", "definition","pretty_url_name"]
 , "size": 9999
 }
 ```
@@ -20,7 +22,6 @@
 # 2. auto complete 
 ## Begin with
 ```
-
 {
   "query": {
     "bool" : {
@@ -32,12 +33,12 @@
     }
   }
 ,"sort": ["term_name"]
+, "_source": ["term_id", "term_name"]
 , "size": 10
 }
 ```
 ## Contain
 ```
-
 {
   "query": {
     "bool" : {
@@ -50,10 +51,14 @@
       }
     }
 ,"sort": ["term_name"]
+, "_source": ["term_id", "term_name"]
 , "size": 10
 }
 ```
 
+# 3. Search 
+Begin with
 
+Contain
 
 
