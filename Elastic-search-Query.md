@@ -70,7 +70,7 @@ Begin with
     }
   }
 ,"sort": ["term_name"]
-, "_source": ["term_name", "definition"]
+, "_source": ["term_name", "definition", pretty_url_name, related_resources, media]
 , "size": 9999
 }
 ```
@@ -87,7 +87,7 @@ Contain
     }
   }
 ,"sort": ["term_name"]
-, "_source": ["term_name", "definition"]
+, "_source": ["term_name", "definition", pretty_url_name, related_resources, media]
 , "size": 9999
 }
 ```
