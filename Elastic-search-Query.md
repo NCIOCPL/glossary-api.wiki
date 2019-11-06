@@ -58,7 +58,37 @@
 
 # 3. Search 
 Begin with
-
+```
+{
+  "query": {
+    "bool" : {
+      "must" : 
+        [{"term" : { "language" : "es" }},
+        {"term" : { "dictionary" : "Cancer.gov" }},
+        {"prefix" : {"term_name" : "cutáneo"}}
+       ]
+    }
+  }
+,"sort": ["term_name"]
+, "_source": ["term_name", "definition"]
+, "size": 9999
+}
+```
 Contain
-
+```
+{
+  "query": {
+    "bool" : {
+      "must" : 
+        [{"term" : { "language" : "es" }},
+        {"term" : { "dictionary" : "Cancer.gov" }},
+        {"match":{"term_name._contain":"cutáneo"}}
+        ]
+    }
+  }
+,"sort": ["term_name"]
+, "_source": ["term_name", "definition"]
+, "size": 9999
+}
+```
 
