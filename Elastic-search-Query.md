@@ -1,13 +1,43 @@
-1. a-z list expand
-```{
+# 1. a-z list expand
+```
+{
     "query": {
         "term": { "first_letter": "m"}
     }
+,"sort": ["term_name"]
+, "size": 9999
 }
 
 {
     "query": {
         "term": { "first_letter": "#"}
     }
+,"sort": ["term_name"]
+, "size": 9999
 }
 ```
+
+# 2. auto complete 
+## Begin with
+## Contain
+```
+
+{
+  "query": {
+    "bool" : {
+      "must" : 
+        [{"term" : { "language" : "es" }},
+        {"term" : { "dictionary" : "Cancer.gov" }},
+        {"match":{"term_name._autocomplete":"cutáneo"}}
+        ],
+         "must_not" :  {"prefix" : {"term_name" : "cutáneo"}}
+      }
+    }
+,"sort": ["term_name"]
+, "size": 10
+}
+```
+
+
+
+
