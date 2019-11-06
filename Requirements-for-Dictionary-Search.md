@@ -9,10 +9,11 @@ When a search term is used in elastic search query, it needs to be in lower case
 * dictionary, language, audience and alias type is case sensitive.
 * term name, alias name when matching is not case sensitive and is not accent sensitive
 
-## Autocomplete requirements:
+## Autocomplete and Search Submit requirements:
 1) If users have selected the “starts with” radio button:
-  * Autocomplete returns begins with results
+  * Autocomplete returns begins with results 
   * When user submits search, the search results page returns all items that match begins with
 2) If users have selected “contains” radio button
-  * autocomplete returns contains results
+  * autocomplete returns contains results (and respects the word boundaries, meaning autocomplete will only return results that have the beginning of the word within the the term)
   * When user submits search, the search results page shows all items that with "begins with" as well as "contains".
+3) For the Spanish dictionary, search and auto-complete are not sensitive to accents.
