@@ -1,8 +1,8 @@
-Front end
+## Front end
 
-In search, when search term is used in elastic search query, they need to be in lower case and ascii folded.
+When a search term is used in elastic search query, it needs to be in lower case and ascii folded.
 
-Search related data requirement.
+## Search related data requirement
 
 * Auto-complete respects word boundary.
 * Search button doesn't respect word boundary.
