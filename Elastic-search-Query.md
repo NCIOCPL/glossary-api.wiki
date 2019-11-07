@@ -5,7 +5,7 @@
         "term": { "first_letter": "m"}
     }
 ,"sort": ["term_name"]
-, "_source": ["term_id", "term_name", "definition","pretty_url_name", pronunciation]
+, "_source": ["term_id", "term_name", "definition","pretty_url_name", "pronunciation"]
 , "size": 9999
 }
 
@@ -14,7 +14,7 @@
         "term": { "first_letter": "#"}
     }
 ,"sort": ["term_name"]
-, "_source": ["term_id", "term_name", "definition","pretty_url_name", pronunciation]
+, "_source": ["term_id", "term_name", "definition","pretty_url_name", "pronunciation"]
 , "size": 9999
 }
 ```
@@ -70,7 +70,7 @@ Begin with
     }
   }
 ,"sort": ["term_name"]
-, "_source": ["term_name", "definition", pretty_url_name, related_resources, media, pronunciation]
+, "_source": ["term_name", "definition", "pretty_url_name", "related_resources", "media", "pronunciation"]
 , "size": 9999
 }
 ```
@@ -87,7 +87,7 @@ Contain
     }
   }
 ,"sort": ["term_name"]
-, "_source": ["term_name", "definition", pretty_url_name, related_resources, media, pronunciation]
+, "_source": ["term_name", "definition", "pretty_url_name", "related_resources", "media", "pronunciation"]
 , "size": 9999
 }
 ```
