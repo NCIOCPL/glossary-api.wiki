@@ -1,7 +1,3 @@
-## Front end
-
-When a search term is used in elastic search query, it needs to be in lower case and ascii folded.
-
 ## Search related data requirement
 
 * Auto-complete respects word boundary.
