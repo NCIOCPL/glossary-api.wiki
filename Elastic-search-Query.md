@@ -92,3 +92,18 @@ Contain
 }
 ```
 
+# 4. Get
+
+```
+{
+  "query": {
+    "bool" : {
+      "must" : 
+        [{"term" : { "language" : "en" }},
+        { "term" : { "term_id" : "CDR0000043966" } },
+         {"term" : { "audience" : "Patient" }}
+       ]
+    }
+  }
+}
+```
