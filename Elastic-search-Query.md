@@ -25,7 +25,8 @@
 ,"sort": ["term_name"]
 , "size": 9999
 , "_source": ["term_id", "term_name", "definition","pretty_url_name", "pronunciation"]
-}```
+}
+```
 
 # 2. auto complete 
 ## Begin with
