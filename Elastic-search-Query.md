@@ -109,7 +109,7 @@ Contain
     "bool" : {
       "must" : 
         [{"term" : { "language" : "en" }},
-        { "term" : { "term_id" : "CDR0000043966" } },
+        { "term" : { "term_id" : "43966" } },
          {"term" : { "audience" : "Patient" }}
        ]
     }
