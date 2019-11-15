@@ -2,22 +2,30 @@
 ```
 {
     "query": {
-        "term": { "first_letter": "m"}
-    }
+      "bool": {
+        "must": 
+        [
+        {"term": { "language": "en"}},
+        {"term": { "first_letter": "m"}}
+        ]
+    }}
 ,"sort": ["term_name"]
-, "_source": ["term_id", "term_name", "definition","pretty_url_name", "pronunciation"]
 , "size": 9999
+, "_source": ["term_id", "term_name", "definition","pretty_url_name", "pronunciation"]
 }
-
 {
     "query": {
-        "term": { "first_letter": "#"}
-    }
+      "bool": {
+        "must": 
+        [
+        {"term": { "language": "en"}},
+        {"term": { "first_letter": "#"}}
+        ]
+    }}
 ,"sort": ["term_name"]
-, "_source": ["term_id", "term_name", "definition","pretty_url_name", "pronunciation"]
 , "size": 9999
-}
-```
+, "_source": ["term_id", "term_name", "definition","pretty_url_name", "pronunciation"]
+}```
 
 # 2. auto complete 
 ## Begin with
