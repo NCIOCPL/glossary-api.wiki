@@ -1,13 +1,15 @@
 # Dictionary/Audience Combinations
 
-There are four known combinations of Dictionary and Audience (all four may occur without regard to language).
+Regardless of language, glossary terms may have definitions for the following dictionaries and audiences
 
-Dictionary | Audience
---- | ---
-Genetic | Health Professional
-(not set) | Health Professional 
-(not set) | Patient
-Cancer.Gov | Patient 
+**Audiences**
+* Patient
+* Health Professional
+
+**Dictionary**
+* "Cancer.gov" - general cancer terms.
+* Genetics - genetic terms.
+* (not set) - literally, not specified.
 
 ## NCI Dictionaries
 
@@ -15,3 +17,5 @@ Cancer.Gov | Patient
 * The [NCI Dictionary of Genetics Terms](https://www.cancer.gov/publications/dictionaries/genetics-dictionary) always uses the **"Cancer.Gov" / Patient** combination.
 
 ## Cancer Information Summaries
+
+Glossary terms linked from a Cancer Information Summary have fallback rules according to the particular summary type.  If a definition doesn't exist for the preferred combination of Dictionary and  
