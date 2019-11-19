@@ -39,5 +39,17 @@ Preference | Dictionary | Audience
 | 2. | Genetics | Patient
 | 3. | Cancer Terms | Health Professional
 | 4. | Cancer Terms | Patient
-| 5. | NOTSET | Health Professional
-| 6. | NOTSET | Patient
+| 5. | (not set) | Health Professional
+| 6. | (not set) | Patient
+
+### All other Health Professional Summaries
+
+Preference | Dictionary | Audience
+---: | --- | ---
+| 1. | (not set) | Health Professional
+| 2. | (not set) | Patient
+| 3. | Genetics | Health Professional
+| 4. | Genetics | Patient
+| 5. | Cancer Terms | Health Professional
+| 6. | Cancer Terms | Patient
+
