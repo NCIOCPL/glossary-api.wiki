@@ -23,10 +23,21 @@ Glossary terms linked from a Cancer Information Summary have fallback rules acco
 ### Patient Summaries
 
 Preference | Dictionary | Audience
---- | --- | ---
+---: | --- | ---
 | 1. | Cancer.Gov | Patient
-| 2. | Cancer.Gov | HP
+| 2. | Cancer.Gov | Health Professional
 | 3. | (not set) | Patient
-| 4. | (not set) | HP
+| 4. | (not set) | Health Professional
 | 5. | Genetics | Patient
-| 6. | Genetics | HP
+| 6. | Genetics | Health Professional
+
+### Health Professional, Genetic Summaries
+
+Preference | Dictionary | Audience
+---: | --- | ---
+| 1. | Genetics | Health Professional
+| 2. | Genetics | Patient
+| 3. | Cancer Terms | Health Professional
+| 4. | Cancer Terms | Patient
+| 5. | NOTSET | Health Professional
+| 6. | NOTSET | Patient
