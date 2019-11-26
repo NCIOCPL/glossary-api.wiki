@@ -129,7 +129,7 @@ GET /glossaryv1/terms/43966_cancer.gov_en_patient
         "must": 
         [
         {"term": { "language": "en"}},
-         {"term": { "term_id": "44058"}}
+         {"term": { "term_id": "44238"}}
         ]
     }}
 ,"sort": ["term_name"]
