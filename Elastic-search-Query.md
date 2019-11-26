@@ -132,8 +132,6 @@ GET /glossaryv1/terms/43966_cancer.gov_en_patient
          {"term": { "term_id": "44238"}}
         ]
     }}
-,"sort": ["term_name"]
 , "size": 9999
-, "_source": ["term_id", "term_name", "definition","pretty_url_name", "pronunciation"]
 }
 ```
