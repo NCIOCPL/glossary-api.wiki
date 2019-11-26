@@ -64,6 +64,7 @@ When expanding a letter, use the form:
       "must" : 
         [{"term" : { "language" : "es" }},
         {"term" : { "dictionary" : "Cancer.gov" }},
+        {"term": { "audience": "Patient"}},
         {"match":{"term_name._autocomplete":"cutáneo"}}
         ],
          "must_not" :  {"prefix" : {"term_name" : "cutáneo"}}
