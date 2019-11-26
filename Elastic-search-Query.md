@@ -1,6 +1,11 @@
 # 1. a-z list expand
 
-When expanding a letter, use the form:
+When expanding a letter, use this form, substituting:
+* For `language`, either "en" (English) or "es" (Spanish).
+* For `audience`, either "patient" or "HealthProfessional".
+* For `dictionary`, either "Cancer.gov" for the [Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms) or "genetics" for the [Dictionary of Genetics Terms](https://www.cancer.gov/publications/dictionaries/genetics-dictionary)
+* For `first_letter`, the letter to expand. (Must be a letter)
+* For `_source`, a list of field names to be returned.
 ```
 {
     "query": {
