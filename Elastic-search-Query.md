@@ -105,5 +105,5 @@ Contain
 
 if below returns 0 results
 ```
-GET /glossaryv1/terms/43966cancer.govenpatient
+GET /glossaryv1/terms/43966_cancer.gov_en_patient
 ```
