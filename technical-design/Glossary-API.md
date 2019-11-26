@@ -6,7 +6,7 @@
 
 ### TermController
 
-*`getById(dictionary , audience, language, id, requestedFields=['TermName', 'Pronunciation', 'Definition']) : GlossaryTerm`*
+**`getById(dictionary , audience, language, id, requestedFields=['TermName', 'Pronunciation', 'Definition']) : GlossaryTerm`**
 
 Retrieves a single GlossaryTerm object, based on the unique combination of dictionary, audience, language and term ID.
 
@@ -18,4 +18,6 @@ Retrieves a single GlossaryTerm object, based on the unique combination of dicti
 * **language: String** - The language of the desired definition. Valid values are "en" (English) and "es" (Spanish).  **Required**
 * **id: int** - The numeric ID of the specific term to load.  **Required**
 * **requestedFields: String[]** - List of names of the specific fields to return. If not specified, the TermName, Pronunciation, and Definition fields will be returned. **Optional**
+
+### TermsController
 
