@@ -8,6 +8,8 @@ When expanding a letter, use the form:
         "must": 
         [
         {"term": { "language": "en"}},
+        {"term": { "audience": "Patient"}},
+        {"term": { "dictionary": "Cancer.gov"}},
         {"term": { "first_letter": "m"}}
         ]
     }}
@@ -24,6 +26,8 @@ When expanding a letter, use the form:
         "must": 
         [
         {"term": { "language": "en"}},
+        {"term": { "audience": "Patient"}},
+        {"term": { "dictionary": "Cancer.gov"}},
         {"term": { "first_letter": "#"}}
         ]
     }}
@@ -41,7 +45,8 @@ When expanding a letter, use the form:
     "bool" : {
       "must" : 
         [{"term" : { "language" : "es" }},
-        {"term" : { "dictionary" : "Term" }},
+        {"term": { "audience": "Patient"}},
+        {"term": { "dictionary": "Cancer.gov"}},
         {"prefix" : {"term_name" : "cutáneo"}}
       ]
     }
