@@ -1,4 +1,6 @@
 # 1. a-z list expand
+
+When expanding a letter, use the form:
 ```
 {
     "query": {
@@ -13,6 +15,9 @@
 , "size": 9999
 , "_source": ["term_id", "term_name", "definition","pretty_url_name", "pronunciation"]
 }
+```
+
+```
 {
     "query": {
       "bool": {
