@@ -85,6 +85,7 @@ Begin with
       "must" : 
         [{"term" : { "language" : "es" }},
         {"term" : { "dictionary" : "Cancer.gov" }},
+        {"term": { "audience": "Patient"}},
         {"prefix" : {"term_name" : "cutáneo"}}
        ]
     }
@@ -102,6 +103,7 @@ Contain
       "must" : 
         [{"term" : { "language" : "es" }},
         {"term" : { "dictionary" : "Cancer.gov" }},
+        {"term": { "audience": "Patient"}},
         {"match":{"term_name._contain":"cutáneo"}}
         ]
     }
@@ -114,7 +116,24 @@ Contain
 
 # 4. Get
 
-if below returns 0 results
 ```
 GET /glossaryv1/terms/43966_cancer.gov_en_patient
+```
+
+# 5. for fall back
+
+```
+{
+    "query": {
+      "bool": {
+        "must": 
+        [
+        {"term": { "language": "en"}},
+         {"term": { "term_id": "44058"}}
+        ]
+    }}
+,"sort": ["term_name"]
+, "size": 9999
+, "_source": ["term_id", "term_name", "definition","pretty_url_name", "pronunciation"]
+}
 ```
