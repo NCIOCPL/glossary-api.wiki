@@ -4,9 +4,11 @@
 
 ## Controller methods
 
-*`TermController::getById(dictionary , audience, language, id, requestedFields=['TermName', 'Pronunciation', 'Definition']) : GlossaryTerm`*
+### TermController
 
-Retrieves a single term from the combination of dictionary, audience, and language.
+*`getById(dictionary , audience, language, id, requestedFields=['TermName', 'Pronunciation', 'Definition']) : GlossaryTerm`*
+
+Retrieves a single GlossaryTerm object, based on the unique combination of dictionary, audience, language and term ID.
 
 * **dictionary: String** - Which dictionary to get the term from. Valid values are "Cancer.Gov" for the Dictionary of Cancer Terms or "genetics" for the Dictionary of Genetics Terms. **Required**
 * **audience: String** - Which audience version of the term to use. Valid values are "patient" and "healthProfessional". **Required**
