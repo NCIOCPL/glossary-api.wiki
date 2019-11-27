@@ -156,23 +156,31 @@ Get a specific  term by concatenating the values for
 2. `{dictionary}`, the name of the desired dictionary.
 3. `{language}`, the two digit language code.
 4. `{audience}', either "patient" or "healthprofessional".
+
 The values are separated by underscores (`_`) and all characters are lowercase.
 ```
 GET /glossaryv1/terms/43966_cancer.gov_en_patient
 ```
 
-# 5. for fall back
+# 5. Get with fall back
 
+Use this query to get all definitions for a term regardless of target audience and dictionary, substituting
+
+* For `language`, either "en" (English) or "es" (Spanish).
+* For `term_id`, the specific term ID to retrieve.
+* For `from`, the zero-based offset into the list of results for the first one to return.
+* For `size`, the maximum number of results to return (default is 9999).
 ```
 {
     "query": {
       "bool": {
         "must": 
         [
-        {"term": { "language": "en"}},
+         {"term": { "language": "en"}},
          {"term": { "term_id": "44238"}}
         ]
     }}
-, "size": 9999
+, "from": 40
+, "size": 20
 }
 ```
