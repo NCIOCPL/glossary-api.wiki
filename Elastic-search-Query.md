@@ -184,3 +184,9 @@ Use this query to get all definitions for a term regardless of target audience a
 , "size": 20
 }
 ```
+
+# 6. getAll
+index setting  "max_result_window" needs to be set to 20000
+```
+http://ncias-d1592-v.nci.nih.gov:9400/glossaryv1/terms/_search?size=19999&pretty
+``` 
