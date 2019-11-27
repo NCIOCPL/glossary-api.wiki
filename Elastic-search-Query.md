@@ -90,7 +90,17 @@ Use this query for autosuggest "Contains", substituting
 ```
 
 # 3. Search 
-Begin with
+## Begin with
+
+Use this query for search "Begins with", substituting
+
+* For `language`, either "en" (English) or "es" (Spanish).
+* For `audience`, either "patient" or "HealthProfessional".
+* For `dictionary`, either "Cancer.gov" for the [Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms) or "genetics" for the [Dictionary of Genetics Terms](https://www.cancer.gov/publications/dictionaries/genetics-dictionary)
+* For `term_name`, the text to be searched for.
+* For `from`, the zero-based offset into the list of results for the first one to return.
+* For `size`, the maximum number of results to return (default is 9999).
+* For `_source`, a list of field names to be returned.
 ```
 {
   "query": {
@@ -105,10 +115,21 @@ Begin with
   }
 ,"sort": ["term_name"]
 , "_source": ["term_name", "definition", "pretty_url_name", "related_resources", "media", "pronunciation"]
-, "size": 9999
+, "from": 40
+, "size": 20
 }
 ```
-Contain
+##Contain
+
+Use this query for search "Contains", substituting
+
+* For `language`, either "en" (English) or "es" (Spanish).
+* For `audience`, either "patient" or "HealthProfessional".
+* For `dictionary`, either "Cancer.gov" for the [Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms) or "genetics" for the [Dictionary of Genetics Terms](https://www.cancer.gov/publications/dictionaries/genetics-dictionary)
+* For `term_name`, the text to be searched for.
+* For `from`, the zero-based offset into the list of results for the first one to return.
+* For `size`, the maximum number of results to return (default is 9999).
+* For `_source`, a list of field names to be returned.
 ```
 {
   "query": {
@@ -123,11 +144,12 @@ Contain
   }
 ,"sort": ["term_name"]
 , "_source": ["term_name", "definition", "pretty_url_name", "related_resources", "media", "pronunciation"]
-, "size": 9999
+, "from": 40
+, "size": 20
 }
 ```
 
-# 4. Get
+# 4. Get (specific match)
 
 ```
 GET /glossaryv1/terms/43966_cancer.gov_en_patient
