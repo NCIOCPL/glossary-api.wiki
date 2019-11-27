@@ -1,10 +1,10 @@
 # 1. a-z list expand
 
-When expanding a letter, use this form, substituting:
+When expanding a letter, use this query, substituting:
 * For `language`, either "en" (English) or "es" (Spanish).
 * For `audience`, either "patient" or "HealthProfessional".
 * For `dictionary`, either "Cancer.gov" for the [Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms) or "genetics" for the [Dictionary of Genetics Terms](https://www.cancer.gov/publications/dictionaries/genetics-dictionary)
-* For `first_letter`, the letter to expand. (Must be a letter)
+* For `first_letter`, the letter to expand. To expand non-alphabetic first letters, specify `"#"`.
 * For `_source`, a list of field names to be returned.
 ```
 {
@@ -24,29 +24,6 @@ When expanding a letter, use this form, substituting:
 }
 ```
 
-When expanding for "#", use this form, substituting:
-* For `language`, either "en" (English) or "es" (Spanish).
-* For `audience`, either "patient" or "HealthProfessional".
-* For `dictionary`, either "Cancer.gov" for the [Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms) or "genetics" for the [Dictionary of Genetics Terms](https://www.cancer.gov/publications/dictionaries/genetics-dictionary)
-* For `first_letter`, always use "#"
-* For `_source`, a list of field names to be returned.
-```
-{
-    "query": {
-      "bool": {
-        "must": 
-        [
-        {"term": { "language": "en"}},
-        {"term": { "audience": "Patient"}},
-        {"term": { "dictionary": "Cancer.gov"}},
-        {"term": { "first_letter": "#"}}
-        ]
-    }}
-,"sort": ["term_name"]
-, "size": 9999
-, "_source": ["term_id", "term_name", "definition","pretty_url_name", "pronunciation"]
-}
-```
 
 # 2. auto complete 
 ## Begin with
