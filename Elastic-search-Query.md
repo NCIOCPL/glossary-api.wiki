@@ -5,6 +5,8 @@ When expanding a letter, use this query, substituting:
 * For `audience`, either "patient" or "HealthProfessional".
 * For `dictionary`, either "Cancer.gov" for the [Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms) or "genetics" for the [Dictionary of Genetics Terms](https://www.cancer.gov/publications/dictionaries/genetics-dictionary)
 * For `first_letter`, the letter to expand. To expand non-alphabetic first letters, specify `"#"`.
+* For `from`, the zero-based offset into the list of results for the first one to return.
+* For `size`, the maximum number of results to return (default is 9999).
 * For `_source`, a list of field names to be returned.
 ```
 {
@@ -19,6 +21,7 @@ When expanding a letter, use this query, substituting:
         ]
     }}
 ,"sort": ["term_name"]
+, "from": 0
 , "size": 9999
 , "_source": ["term_id", "term_name", "definition","pretty_url_name", "pronunciation"]
 }
@@ -27,6 +30,16 @@ When expanding a letter, use this query, substituting:
 
 # 2. auto complete 
 ## Begin with
+
+Use this query for autosuggest "Begins with", substituting
+
+* For `language`, either "en" (English) or "es" (Spanish).
+* For `audience`, either "patient" or "HealthProfessional".
+* For `dictionary`, either "Cancer.gov" for the [Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms) or "genetics" for the [Dictionary of Genetics Terms](https://www.cancer.gov/publications/dictionaries/genetics-dictionary)
+* For `term_name`, the text to be used for the suggestion.
+* For `from`, the zero-based offset into the list of results for the first one to return.
+* For `size`, the maximum number of results to return (default is 9999).
+* `_source`, remains as-is.
 ```
 {
   "query": {
@@ -41,6 +54,7 @@ When expanding a letter, use this query, substituting:
   }
 ,"sort": ["term_name"]
 , "_source": ["term_id", "term_name"]
+, "from": 0
 , "size": 10
 }
 ```
