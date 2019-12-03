@@ -188,6 +188,7 @@ Use this query to get all definitions for a term regardless of target audience a
 
 # 6. getAll
 index setting  "max_result_window" needs to be set to 20000
+
 Get http request
 ```
 /glossaryv1/terms/_search?size=19999&pretty
