@@ -155,7 +155,7 @@ Get a specific  term by concatenating the values for
 1. `{term_id)`, the specific term ID to retrieve.
 2. `{dictionary}`, the name of the desired dictionary.
 3. `{language}`, the two digit language code.
-4. `{audience}', either "patient" or "healthprofessional".
+4. `{audience}`, either "patient" or "healthprofessional".
 
 The values are separated by underscores (`_`) and all characters are lowercase.
 Get http request
@@ -195,6 +195,11 @@ Get http request
 ``` 
 
 # 7. Get Count
+Gets the total number of glossary terms matching the criteria, substituting
+1. `{dictionary}`, the name of the desired dictionary.
+2. `{language}`, the two digit language code.
+3. `{audience}`, either "patient" or "healthprofessional".
+
 ```
 Query goes here.
 ```
