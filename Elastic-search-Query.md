@@ -212,6 +212,7 @@ Gets the total number of glossary terms matching the criteria, substituting
 2. `{language}`, the two digit language code.
 3. `{audience}`, either "patient" or "healthprofessional".
 
+This uses _count API of ES instead of _search API
 ```
 POST /glossaryv1/terms/_count
 {
