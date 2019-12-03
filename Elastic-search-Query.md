@@ -119,7 +119,7 @@ Use this query for search "Begins with", substituting
 , "size": 20
 }
 ```
-##Contain
+## Contain
 
 Use this query for search "Contains", substituting
 
@@ -193,3 +193,8 @@ Get http request
 ```
 /glossaryv1/terms/_search?size=19999&pretty
 ``` 
+
+# 7. getCount
+```
+Query goes here.
+```
