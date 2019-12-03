@@ -39,6 +39,9 @@ class TermsController {
   '' GET /glossary/v1/terms/expand/{dictionary}/{audience}/{language}/{character}?size=0&from=0&requestedFields=TermName,Pronunciation,Definition
   expand(dictionary, audience, language, character, size=0, from=0, requestedFields=['TermName']) : GlossaryResults
 
+  '' GET /glossary/v1/terms/count/{dictionary}/{audience}/{language}
+  getCount(dictionary, audience, language): int
+
 }
 
 class AutosuggestController {
