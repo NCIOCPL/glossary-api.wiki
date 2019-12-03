@@ -187,11 +187,23 @@ Use this query to get all definitions for a term regardless of target audience a
 ```
 
 # 6. getAll
-index setting  "max_result_window" needs to be set to 20000
 
-Get http request
 ```
-/glossaryv1/terms/_search?size=19999&pretty
+{
+  "query": {
+    "bool" : {
+      "must" : 
+        [{"term" : { "language" : "en" }},
+        {"term" : { "dictionary" : "Cancer.gov" }},
+        {"term": { "audience": "Patient"}}
+        ]
+    }
+  }
+,"sort": ["term_name"]
+, "_source": ["term_name", "definition", "pretty_url_name", "related_resources", "media", "pronunciation"]
+, "size": 9999
+}
+
 ``` 
 
 # 7. Get Count
@@ -201,5 +213,17 @@ Gets the total number of glossary terms matching the criteria, substituting
 3. `{audience}`, either "patient" or "healthprofessional".
 
 ```
-Query goes here.
+POST /glossaryv1/terms/_count
+{
+  "query": {
+    "bool" : {
+      "must" : 
+        [{"term" : { "language" : "es" }},
+        {"term" : { "dictionary" : "Cancer.gov" }},
+        {"term": { "audience": "Patient"}}
+        ]
+    }
+  }
+}
+
 ```
