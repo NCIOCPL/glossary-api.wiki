@@ -158,6 +158,7 @@ Get a specific  term by concatenating the values for
 4. `{audience}', either "patient" or "healthprofessional".
 
 The values are separated by underscores (`_`) and all characters are lowercase.
+Get http request
 ```
 GET /glossaryv1/terms/43966_cancer.gov_en_patient
 ```
@@ -187,6 +188,7 @@ Use this query to get all definitions for a term regardless of target audience a
 
 # 6. getAll
 index setting  "max_result_window" needs to be set to 20000
+Get http request
 ```
-http://ncias-d1592-v.nci.nih.gov:9400/glossaryv1/terms/_search?size=19999&pretty
+/glossaryv1/terms/_search?size=19999&pretty
 ``` 
