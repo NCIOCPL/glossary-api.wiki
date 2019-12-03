@@ -194,7 +194,7 @@ Get http request
 /glossaryv1/terms/_search?size=19999&pretty
 ``` 
 
-# 7. getCount
+# 7. Get Count
 ```
 Query goes here.
 ```
