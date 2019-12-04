@@ -2,7 +2,7 @@
 
 When expanding a letter, use this query, substituting:
 * For `language`, either "en" (English) or "es" (Spanish).
-* For `audience`, either "patient" or "HealthProfessional".
+* For `audience`, either "Patient" or "HealthProfessional".
 * For `dictionary`, either "Cancer.gov" for the [Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms) or "genetics" for the [Dictionary of Genetics Terms](https://www.cancer.gov/publications/dictionaries/genetics-dictionary)
 * For `first_letter`, the letter to expand. To expand non-alphabetic first letters, specify `"#"`.
 * For `from`, the zero-based offset into the list of results for the first one to return.
@@ -34,7 +34,7 @@ When expanding a letter, use this query, substituting:
 Use this query for autosuggest "Begins with", substituting
 
 * For `language`, either "en" (English) or "es" (Spanish).
-* For `audience`, either "patient" or "HealthProfessional".
+* For `audience`, either "Patient" or "HealthProfessional".
 * For `dictionary`, either "Cancer.gov" for the [Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms) or "genetics" for the [Dictionary of Genetics Terms](https://www.cancer.gov/publications/dictionaries/genetics-dictionary)
 * For `term_name`, the text to be used for the suggestion.
 * For `from`, the zero-based offset into the list of results for the first one to return.
@@ -63,7 +63,7 @@ Use this query for autosuggest "Begins with", substituting
 Use this query for autosuggest "Contains", substituting
 
 * For `language`, either "en" (English) or "es" (Spanish).
-* For `audience`, either "patient" or "HealthProfessional".
+* For `audience`, either "Patient" or "HealthProfessional".
 * For `dictionary`, either "Cancer.gov" for the [Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms) or "genetics" for the [Dictionary of Genetics Terms](https://www.cancer.gov/publications/dictionaries/genetics-dictionary)
 * For `term_name`, the text to be used for the suggestion.
 * For `from`, the zero-based offset into the list of results for the first one to return.
@@ -95,7 +95,7 @@ Use this query for autosuggest "Contains", substituting
 Use this query for search "Begins with", substituting
 
 * For `language`, either "en" (English) or "es" (Spanish).
-* For `audience`, either "patient" or "HealthProfessional".
+* For `audience`, either "Patient" or "HealthProfessional".
 * For `dictionary`, either "Cancer.gov" for the [Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms) or "genetics" for the [Dictionary of Genetics Terms](https://www.cancer.gov/publications/dictionaries/genetics-dictionary)
 * For `term_name`, the text to be searched for.
 * For `from`, the zero-based offset into the list of results for the first one to return.
@@ -124,7 +124,7 @@ Use this query for search "Begins with", substituting
 Use this query for search "Contains", substituting
 
 * For `language`, either "en" (English) or "es" (Spanish).
-* For `audience`, either "patient" or "HealthProfessional".
+* For `audience`, either "Patient" or "HealthProfessional".
 * For `dictionary`, either "Cancer.gov" for the [Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms) or "genetics" for the [Dictionary of Genetics Terms](https://www.cancer.gov/publications/dictionaries/genetics-dictionary)
 * For `term_name`, the text to be searched for.
 * For `from`, the zero-based offset into the list of results for the first one to return.
@@ -155,7 +155,7 @@ Get a specific  term by concatenating the values for
 1. `{term_id)`, the specific term ID to retrieve.
 2. `{dictionary}`, the name of the desired dictionary.
 3. `{language}`, the two digit language code.
-4. `{audience}`, either "patient" or "healthprofessional".
+4. `{audience}`, either "Patient" or "healthprofessional".
 
 The values are separated by underscores (`_`) and all characters are lowercase.
 Get http request
@@ -210,7 +210,7 @@ Use this query to get all definitions for a term regardless of target audience a
 Gets the total number of glossary terms matching the criteria, substituting
 1. `{dictionary}`, the name of the desired dictionary.
 2. `{language}`, the two digit language code.
-3. `{audience}`, either "patient" or "healthprofessional".
+3. `{audience}`, either "Patient" or "healthprofessional".
 
 This uses _count API of ES instead of _search API
 ```
