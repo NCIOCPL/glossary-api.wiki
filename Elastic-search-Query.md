@@ -9,7 +9,7 @@ When expanding a letter, use this query, substituting:
 * For `size`, the maximum number of results to return (default is 9999).
 * For `_source`, a list of field names to be returned.
 ```
-{
+curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: application/x-ndjson'   -d '{
     "query": {
       "bool": {
         "must": 
@@ -24,7 +24,7 @@ When expanding a letter, use this query, substituting:
 , "from": 0
 , "size": 9999
 , "_source": ["term_id", "term_name", "definition","pretty_url_name", "pronunciation"]
-}
+}'
 ```
 
 
@@ -41,7 +41,7 @@ Use this query for autosuggest "Begins with", substituting
 * For `size`, the maximum number of results to return (default is 9999).
 * For `_source`, a list of field names to be returned. (This will probably be the list shown.)
 ```
-{
+curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: application/x-ndjson'   -d '{
   "query": {
     "bool" : {
       "must" : 
@@ -56,7 +56,7 @@ Use this query for autosuggest "Begins with", substituting
 , "_source": ["term_id", "term_name"]
 , "from": 0
 , "size": 10
-}
+}'
 ```
 ## Contain
 
@@ -70,7 +70,7 @@ Use this query for autosuggest "Contains", substituting
 * For `size`, the maximum number of results to return (default is 9999).
 * For `_source`, a list of field names to be returned. (This will probably be the list shown.)
 ```
-{
+curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: application/x-ndjson'   -d '{
   "query": {
     "bool" : {
       "must" : 
@@ -86,7 +86,7 @@ Use this query for autosuggest "Contains", substituting
 , "_source": ["term_id", "term_name"]
 , "from": 0
 , "size": 10
-}
+}'
 ```
 
 # 3. Search 
@@ -102,7 +102,7 @@ Use this query for search "Begins with", substituting
 * For `size`, the maximum number of results to return (default is 9999).
 * For `_source`, a list of field names to be returned.
 ```
-{
+curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: application/x-ndjson'   -d '{
   "query": {
     "bool" : {
       "must" : 
@@ -117,7 +117,7 @@ Use this query for search "Begins with", substituting
 , "_source": ["term_name", "definition", "pretty_url_name", "related_resources", "media", "pronunciation"]
 , "from": 40
 , "size": 20
-}
+}'
 ```
 ## Contain
 
@@ -131,7 +131,7 @@ Use this query for search "Contains", substituting
 * For `size`, the maximum number of results to return (default is 9999).
 * For `_source`, a list of field names to be returned.
 ```
-{
+curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: application/x-ndjson'   -d '{
   "query": {
     "bool" : {
       "must" : 
@@ -146,7 +146,7 @@ Use this query for search "Contains", substituting
 , "_source": ["term_name", "definition", "pretty_url_name", "related_resources", "media", "pronunciation"]
 , "from": 40
 , "size": 20
-}
+}'
 ```
 
 # 4. Get (specific match)
@@ -172,7 +172,7 @@ Use this query to get all definitions for a term regardless of target audience a
 * For `from`, the zero-based offset into the list of results for the first one to return.
 * For `size`, the maximum number of results to return (default is 9999).
 ```
-{
+curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: application/x-ndjson'   -d '{
     "query": {
       "bool": {
         "must": 
@@ -183,13 +183,13 @@ Use this query to get all definitions for a term regardless of target audience a
     }}
 , "from": 40
 , "size": 20
-}
+}'
 ```
 
 # 6. getAll
 
 ```
-{
+curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: application/x-ndjson'   -d '{
   "query": {
     "bool" : {
       "must" : 
@@ -202,7 +202,7 @@ Use this query to get all definitions for a term regardless of target audience a
 ,"sort": ["term_name"]
 , "_source": ["term_name", "definition", "pretty_url_name", "related_resources", "media", "pronunciation"]
 , "size": 9999
-}
+}'
 
 ``` 
 
@@ -214,8 +214,7 @@ Gets the total number of glossary terms matching the criteria, substituting
 
 This uses _count API of ES instead of _search API
 ```
-POST /glossaryv1/terms/_count
-{
+curl -XPOST http://SERVER_NAME/glossaryv1/terms/_count -H 'Content-Type: application/x-ndjson'   -d '{
   "query": {
     "bool" : {
       "must" : 
@@ -225,6 +224,6 @@ POST /glossaryv1/terms/_count
         ]
     }
   }
-}
+}'
 
 ```
