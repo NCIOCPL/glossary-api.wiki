@@ -24,7 +24,7 @@ interface RelatedResource {
 
 class LinkResource {
   Type: RelatedResourceType
-  Url: Url
+  Url: URI
   Text: string
 }
 RelatedResource <|-- LinkResource
@@ -42,7 +42,7 @@ RelatedResource <|-- GlossaryResource
 
 class Pronounciation {
   Key: string
-  Audio: URL
+  Audio: URI
 }
 
 enum MediaType {
@@ -54,11 +54,18 @@ interface Media {
   Type: MediaType
 }
 
+class ImageSrc {
+  Size: string
+  Src: URI
+}
+
 class Image {
-  Ref: Url
+  Ref: string
+  ImageSrcs: ImageSrc[] 
   Alt : string
   Caption: string
 }
+Image -left-> ImageSrc
 Media <|-- Image
 
 enum HostingTypes {
@@ -66,6 +73,7 @@ enum HostingTypes {
 }
 
 class Video {
+  Ref: string
   Hosting: HostingTypes
   UniqueId: string
   Template: string
