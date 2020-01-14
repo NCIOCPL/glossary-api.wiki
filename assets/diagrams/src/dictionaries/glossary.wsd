@@ -31,12 +31,11 @@ RelatedResource <|-- LinkResource
 
 class GlossaryResource {
   Type: RelatedResourceType.Term
-  id: int
-  dictionary: string
-  audience: string
+  TermId: long
+  Audience: string
   '' This should be from our mapping rules.
-  prettyUrlName: string
-  text: string
+  PrettyUrlName: string
+  Text: string
 }
 RelatedResource <|-- GlossaryResource
 
@@ -54,18 +53,18 @@ interface Media {
   Type: MediaType
 }
 
-class ImageSrc {
+class ImageSource {
   Size: string
   Src: URI
 }
 
 class Image {
   Ref: string
-  ImageSrcs: ImageSrc[] 
+  ImageSources: ImageSource[] 
   Alt : string
   Caption: string
 }
-Image -left-> ImageSrc
+Image -left-> ImageSource
 Media <|-- Image
 
 enum HostingTypes {
@@ -84,14 +83,15 @@ Media <|-- Video
 
 
 class GlossaryTerm {
-  Id: long
-  Language: ISO_WHATEVER
+  TermId: long
+  Language: ISO 639-1 Code
   Dictionary : string
   Audience: AudienceType
   TermName : string
   prettyUrlName: string
   Pronounciation : Pronounciation
   Definition : Definition
+  FirstLetter : String
   RelatedResources : RelatedResource[]
   Media : Media[]
 }
