@@ -6,8 +6,8 @@ enum AudienceType{
 }
 
 class Definition {
-  html : string
-  text : string
+  Html : string
+  Text : string
 }
 
 enum RelatedResourceType {
@@ -88,10 +88,10 @@ class GlossaryTerm {
   Dictionary : string
   Audience: AudienceType
   TermName : string
-  prettyUrlName: string
-  Pronounciation : Pronounciation
-  Definition : Definition
   FirstLetter : String
+  PrettyUrlName: string
+  Pronounciation : Pronounciation
+  Definition : Definition  
   RelatedResources : RelatedResource[]
   Media : Media[]
 }
