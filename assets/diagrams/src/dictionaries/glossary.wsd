@@ -30,7 +30,7 @@ class LinkResource {
 RelatedResource <|-- LinkResource
 
 class GlossaryResource {
-  Type: RelatedResourceType.Term
+  Type: RelatedResourceType
   TermId: long
   Audience: string
   '' This should be from our mapping rules.
@@ -39,7 +39,7 @@ class GlossaryResource {
 }
 RelatedResource <|-- GlossaryResource
 
-class Pronounciation {
+class Pronunciation {
   Key: string
   Audio: URI
 }
@@ -59,6 +59,7 @@ class ImageSource {
 }
 
 class Image {
+  Type: MediaType
   Ref: string
   ImageSources: ImageSource[] 
   Alt : string
@@ -72,6 +73,7 @@ enum HostingTypes {
 }
 
 class Video {
+  Type: MediaType
   Ref: string
   Hosting: HostingTypes
   UniqueId: string
@@ -88,9 +90,9 @@ class GlossaryTerm {
   Dictionary : string
   Audience: AudienceType
   TermName : string
-  FirstLetter : String
+  FirstLetter : string
   PrettyUrlName: string
-  Pronounciation : Pronounciation
+  Pronunciation : Pronounciation
   Definition : Definition  
   RelatedResources : RelatedResource[]
   Media : Media[]
@@ -98,10 +100,8 @@ class GlossaryTerm {
 
 Media <-right- GlossaryTerm
 RelatedResource <-left- GlossaryTerm
-Pronounciation <-left- GlossaryTerm
+Pronunciation <-left- GlossaryTerm
 Definition <-left- GlossaryTerm
-
-
 
 
 @enduml
