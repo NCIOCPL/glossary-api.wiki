@@ -92,7 +92,7 @@ class GlossaryTerm {
   TermName : string
   FirstLetter : string
   PrettyUrlName: string
-  Pronunciation : Pronounciation
+  Pronunciation : Pronunciation
   Definition : Definition  
   RelatedResources : RelatedResource[]
   Media : Media[]
