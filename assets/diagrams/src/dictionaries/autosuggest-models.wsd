@@ -1,20 +1,8 @@
 @startuml
 
-class AutosuggestResults {
-    +Meta: ResultsMetadata
-    +Results: Suggestion[]
-    +Link: MetaLink
-}
-
 class Suggestion {
     +ID: int
     +Term: string
 }
-
-class ResultsMetadata
-note top: "Same as for GlossaryResults"
-
-class MetaLink
-note top: "Same as for GlossaryResults"
 
 @enduml
