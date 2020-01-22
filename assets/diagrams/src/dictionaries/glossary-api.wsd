@@ -25,30 +25,30 @@ class GlossaryResults {
 class TermController {
 
   '' GET /glossary/v1/term/{dictionary}/{audience}/{language}/{id}?requestedFields=TermName,Pronunciation,Definition
-  getById(dictionary, audience, language, id, requestedFields=['TermName', 'Pronounciation', 'Definition']) : GlossaryTerm
+  GetById(dictionary, audience, language, id, requestedFields=['TermName', 'Pronounciation', 'Definition']) : GlossaryTerm
 }
 
 class TermsController {
 
   '' GET /glossary/v1/terms/{dictionary}/{audience}/{language}?size=0&from=0&requestedFields=TermName,Pronunciation,Definition
-  getAll(dictionary, audience, language, size=0, from=0, requestedFields=['TermName', 'Pronounciation', 'Definition']) : GlossaryResults
+  GetAll(dictionary, audience, language, size=0, from=0, requestedFields=['TermName', 'Pronounciation', 'Definition']) : GlossaryResults
 
   '' GET /glossary/v1/terms/search/{dictionary}/{audience}/{language}/{query}?matchType=begins&size=0&from=0&requestedFields=TermName,Pronunciation,Definition
-  search(dictionary, audience, language, query, matchType=begins, size=0, from=0, requestedFields=['TermName']) : GlossaryResults
+  Search(dictionary, audience, language, query, matchType=begins, size=0, from=0, requestedFields=['TermName']) : GlossaryResults
   
   '' GET /glossary/v1/terms/expand/{dictionary}/{audience}/{language}/{character}?size=0&from=0&requestedFields=TermName,Pronunciation,Definition
-  expand(dictionary, audience, language, character, size=0, from=0, requestedFields=['TermName']) : GlossaryResults
+  Expand(dictionary, audience, language, character, size=0, from=0, requestedFields=['TermName']) : GlossaryResults
 
   '' GET /glossary/v1/terms/count/{dictionary}/{audience}/{language}
-  getCount(dictionary, audience, language): int
+  GetCount(dictionary, audience, language): int
 
 }
 
 class AutosuggestController {
 
   
-  '' /glossary/v1/Autosuggest/{dictionary}/{audience}/{language}/{query}
-  getSuggestions(dictionary, audience, language, query, begins) : AutoSuggestResult
+  '' /glossary/v1/Autosuggest/{dictionary}/{audience}/{language}/{query}?beginsWith=true&size=0&from=0
+  GetSuggestions(dictionary, audience, language, query, beginsWith, size=0, from=0) : Suggest[]
 
 }
 @enduml
