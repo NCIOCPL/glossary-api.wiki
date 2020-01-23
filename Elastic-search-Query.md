@@ -28,7 +28,7 @@ curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: applic
 ```
 
 
-# 2. auto complete 
+# 2. auto suggest 
 ## Begin with
 
 Use this query for autosuggest "Begins with", substituting
