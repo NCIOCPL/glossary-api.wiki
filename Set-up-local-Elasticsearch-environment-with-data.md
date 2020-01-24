@@ -1,5 +1,7 @@
 1. Install Elasticsearch 5.6.9 on local
-2. Take snapshots of DEV Elasticsearch indices on DEV ES
+2. Take snapshots of DEV Elasticsearch indices on DEV ES<br>
+   (Be sure to replace `<<SERVER:PORT>>` with the actual server name and port.)
+
 ```
 curl -XPUT <<SERVER:PORT>>/_snapshot/cgov_backup/glossary1202?wait_for_completion=true  -d '{
   "indices": "glossaryv1,drugv1",
