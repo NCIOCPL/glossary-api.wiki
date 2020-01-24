@@ -1,7 +1,7 @@
 1. Install Elasticsearch 5.6.9 on local
 2. Take snapshots of DEV Elasticsearch indices on DEV ES
 ```
-curl -XPUT http://ncias-d1592-v.nci.nih.gov:9400/_snapshot/cgov_backup/glossary1202?wait_for_completion=true  -d '{
+curl -XPUT <<SERVER:PORT>>/_snapshot/cgov_backup/glossary1202?wait_for_completion=true  -d '{
   "indices": "glossaryv1,drugv1",
   "ignore_unavailable": true,
   "include_global_state": false
