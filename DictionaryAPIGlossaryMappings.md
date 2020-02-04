@@ -1,14 +1,14 @@
-## Mapping of Glossary vendor output (DTD) to Elastic Search Schema
+## Mapping of Glossary Properties from PDQ XML Output 
 
 The latest version of the glossary mapping file can be found here:
   [DictionaryAPIGlossaryMappings.xlsx](DictionaryAPIGlossaryMappings.xlsx)
 
-* Property
+* Property  
   Property based on Dictionary flow chart
-* ElasticSearch Names
+* ElasticSearch Names  
   Names of property in Elastic Search
-* Source
+* Source  
   Path to XML source from PDQ output
-* Notes
+* Notes  
   Special instructions/notes/etc. regarding the specific field(s)
 
