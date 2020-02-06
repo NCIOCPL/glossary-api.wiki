@@ -8,6 +8,7 @@ When expanding a letter, use this query, substituting:
 * For `from`, the zero-based offset into the list of results for the first one to return.
 * For `size`, the maximum number of results to return (default is 9999).
 * For `_source`, a list of field names to be returned.
+  * **_NOTE:_** Any fields that are enumerations MUST be returned as enumerations are not NULLABLE
 ```
 curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: application/x-ndjson'   -d '{
     "query": {
@@ -23,7 +24,7 @@ curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: applic
 ,"sort": ["term_name"]
 , "from": 0
 , "size": 9999
-, "_source": ["term_id", "term_name", "definition","pretty_url_name", "pronunciation"]
+, "_source": ["term_id", "language", "dictionary", "audience", "term_name", "definition", "pretty_url_name", "first_letter", "pronunciation"]
 }'
 ```
 
@@ -114,7 +115,7 @@ curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: applic
     }
   }
 ,"sort": ["term_name"]
-, "_source": ["term_name", "definition", "pretty_url_name", "related_resources", "media", "pronunciation"]
+, "_source": ["term_id", "language", "dictionary", "audience", "term_name", "definition", "pretty_url_name", "first_letter", "pronunciation"]
 , "from": 40
 , "size": 20
 }'
@@ -143,7 +144,7 @@ curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: applic
     }
   }
 ,"sort": ["term_name"]
-, "_source": ["term_name", "definition", "pretty_url_name", "related_resources", "media", "pronunciation"]
+, "_source": ["term_id", "language", "dictionary", "audience", "term_name", "definition", "pretty_url_name", "first_letter", "pronunciation"]
 , "from": 40
 , "size": 20
 }'
