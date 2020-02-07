@@ -48,7 +48,7 @@ class AutosuggestController {
 
   
   '' /glossary/v1/Autosuggest/{dictionary}/{audience}/{language}/{query}?beginsWith=true&size=0&from=0
-  GetSuggestions(dictionary, audience, language, query, contains, size=0, from=0) : Suggest[]
+  GetSuggestions(dictionary, audience, language, query, contains, size=0) : Suggest[]
 
 }
 @enduml
