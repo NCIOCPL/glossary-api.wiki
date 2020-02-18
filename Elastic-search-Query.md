@@ -228,3 +228,23 @@ curl -XPOST http://SERVER_NAME/glossaryv1/terms/_count -H 'Content-Type: applica
 }'
 
 ```
+
+# 8 Get by pretty_url_name
+```
+curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: application/x-ndjson'   -d '{
+    "query": {
+      "bool": {
+        "must": 
+        [
+        {"term": { "language": "en"}},
+        {"term": { "audience": "Patient"}},
+        {"term": { "dictionary": "Cancer.gov"}},
+        { "pretty_url_name": "stage-iv-lip-and-oral-cavity-cancer"}
+        ]
+    }}
+,"sort": ["term_name"]
+, "from": 0
+, "size": 9999
+, "_source": ["term_id", "language", "dictionary", "audience", "term_name", "definition", "pretty_url_name", "first_letter", "pronunciation"]
+}'
+```
