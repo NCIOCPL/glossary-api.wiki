@@ -61,7 +61,8 @@ class ImageSource {
 class Image {
   Type: MediaType
   Ref: string
-  ImageSources: ImageSource[] 
+  ImageSources: ImageSource[]
+  Template: string
   Alt : string
   Caption: string
 }
