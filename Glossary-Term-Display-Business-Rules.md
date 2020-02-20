@@ -13,8 +13,8 @@ Regardless of language, glossary terms may have definitions for the following di
 
 ## NCI Dictionaries
 
-* The [NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms) always uses the **Genetic / Health Professional** combination.
-* The [NCI Dictionary of Genetics Terms](https://www.cancer.gov/publications/dictionaries/genetics-dictionary) always uses the **"Cancer.Gov" / Patient** combination.
+* The [NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms) always uses the **Cancer.Gov / Patient** combination.
+* The [NCI Dictionary of Genetics Terms](https://www.cancer.gov/publications/dictionaries/genetics-dictionary) always uses the **Genetic / Health Professional** combination.
 
 ## Cancer Information Summaries
 
