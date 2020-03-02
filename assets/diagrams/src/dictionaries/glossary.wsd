@@ -17,7 +17,7 @@ enum RelatedResourceType {
   GlossaryTerm
 }
 
-interface RelatedResource {
+interface IRelatedResource {
   Type: RelatedResourceType
   Text: string
 }
@@ -27,7 +27,7 @@ class LinkResource {
   Url: URI
   Text: string
 }
-RelatedResource <|-- LinkResource
+IRelatedResource <|-- LinkResource
 
 class GlossaryResource {
   Type: RelatedResourceType
@@ -37,7 +37,7 @@ class GlossaryResource {
   PrettyUrlName: string
   Text: string
 }
-RelatedResource <|-- GlossaryResource
+IRelatedResource <|-- GlossaryResource
 
 class Pronunciation {
   Key: string
@@ -49,7 +49,7 @@ enum MediaType {
   Video
 }
 
-interface Media {
+interface IMedia {
   Type: MediaType
 }
 
@@ -67,7 +67,7 @@ class Image {
   Caption: string
 }
 Image -left-> ImageSource
-Media <|-- Image
+IMedia <|-- Image
 
 enum HostingTypes {
   youtube
@@ -82,8 +82,13 @@ class Video {
   Title: string
   Caption: string
 }
-Media <|-- Video
+IMedia <|-- Video
 
+class TermOtherLanguage {
+  Language: ISO 639-1 Code
+  TermName : string
+  PrettyUrlName: string
+}
 
 class GlossaryTerm {
   TermId: long
@@ -95,14 +100,16 @@ class GlossaryTerm {
   PrettyUrlName: string
   Pronunciation : Pronunciation
   Definition : Definition  
-  RelatedResources : RelatedResource[]
-  Media : Media[]
+  RelatedResources : IRelatedResource[]
+  Media : IMedia[]
+  OtherLanguages: TermOtherLanguage[]
 }
 
-Media <-right- GlossaryTerm
-RelatedResource <-left- GlossaryTerm
+IMedia <-right- GlossaryTerm
+IRelatedResource <-left- GlossaryTerm
 Pronunciation <-left- GlossaryTerm
 Definition <-left- GlossaryTerm
+TermOtherLanguage <-left- GlossaryTerm
 
 
 @enduml
