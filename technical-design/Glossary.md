@@ -83,29 +83,6 @@ For the purposes of source documentation, we will document using `.` as the curr
 | Alt               | string              | The accessible text <br><br> **SOURCE:** `./@alt` |
 | Caption           | string              | The caption for the image. <br><br> **SOURCE:** `./Caption` |
 
-#### Media URIs
-Image and Audio files are published separately from the `GlossaryTerm` documents that reference them and are referenced by the MediaLink element. 
-
-Each file is published on a tier of the nci-media site matching the CDR server. Tiers are as follow:
-* CDR Dev → nci-media-dev.cancer.gov
-* CDR QA → nci-media-qa.cancer.gov
-* CDR Stage → nci-media-stage.cancer.gov
-* CDR Production → nci-media.cancer.gov
-
-##### Image Source URIs
-
-The folder path images are published to is `/pdq/media/images/`. Each PDQ image is sized and published to the following files:
-* Original - `<CDRID>.jpg`
-* 750 px wide - `<CDRID>-750.jpg`
-* 571 px wide - `<CDRID>-571.jpg`
-Where `<CDRID>` is the integer version of the CDRID.
-
-The URI for each CDR image size is built up from the nci-media tier host name, the PDQ image path and the published filename. For example the 571 px wide size of the CDR image with cdrid `12345`, on the staging tier, would have a URI of `https://nci-media-stage.cancer.gov/pdq/media/images/12345-571.jpg`.
-
-##### Audio Source URIs
-
-The folder path images are published to is `/pdq/media/audio/`. The audio file's filename is `<CDRID>.mp3` where `<CDRID>` is the integer version of the CDRID. For example the audio file for the audio with cdrid `12345`, on the staging tier, would have a URI of `https://nci-media-stage.cancer.gov/pdq/media/audio/12345.mp3`.
-
 ### Video
 
 | Field Name        | Type                | Description                   |
@@ -118,3 +95,25 @@ The folder path images are published to is `/pdq/media/audio/`. The audio file's
 | Title             | string              | The title of the video <br><br>**SOURCE:** `./VideoTitle` |
 | Caption           | string              | The caption of the video <br><br>**SOURCE:** `./Caption` |
 
+## Media URIs
+Image and Audio files are published separately from the `GlossaryTerm` documents that reference them and are referenced by the MediaLink element. 
+
+Each file is published on a tier of the nci-media site matching the CDR server. Tiers are as follow:
+* CDR Dev → nci-media-dev.cancer.gov
+* CDR QA → nci-media-qa.cancer.gov
+* CDR Stage → nci-media-stage.cancer.gov
+* CDR Production → nci-media.cancer.gov
+
+### Image Source URIs
+
+The folder path images are published to is `/pdq/media/images/`. Each PDQ image is sized and published to the following files:
+* Original - `<CDRID>.jpg`
+* 750 px wide - `<CDRID>-750.jpg`
+* 571 px wide - `<CDRID>-571.jpg`
+Where `<CDRID>` is the integer version of the CDRID.
+
+The URI for each CDR image size is built up from the nci-media tier host name, the PDQ image path and the published filename. For example the 571 px wide size of the CDR image with cdrid `12345`, on the staging tier, would have a URI of `https://nci-media-stage.cancer.gov/pdq/media/images/12345-571.jpg`.
+
+### Audio Source URIs
+
+The folder path images are published to is `/pdq/media/audio/`. The audio file's filename is `<CDRID>.mp3` where `<CDRID>` is the integer version of the CDRID. For example the audio file for the audio with cdrid `12345`, on the staging tier, would have a URI of `https://nci-media-stage.cancer.gov/pdq/media/audio/12345.mp3`.
