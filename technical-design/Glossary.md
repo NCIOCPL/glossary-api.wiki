@@ -30,8 +30,9 @@ For the purposes of the tables below:
 | Media             | IMedia[]            | The various media (currently Video and Image) items associated with this term **SOURCE:** All the `/GlossaryTerm/MediaLink[@language="Current Language" and @audience="Current Audience" and @type="image/jpeg"]` elements followed by all the `/GlossaryTerm/EmbeddedVideo[@language="Current Language" and @audience="Current Audience"]` elements. <br><br> See section [Media](#media) for additional mapping rules. |
 
 ### Pretty URL Generation Rules
-Bryan's code is used for the creation of the pretty_url_name and can be found here:
-https://github.com/NCIOCPL/wcms-cts-term-map-gen/blob/master/pdq_index.js#L44
+* Pretty Url Name fields cannot be longer than 75 characters. If the generated pretty url name is longer than 75 characters leave it null.
+* Pretty Url Name fields must be unique across the records with the same Dictionary, Audience and Language. (e.g. they must be unique with a www.cancer.gov dictionary). If it is not unique leave it null (for now...)
+* The rules for converting the Term Name into a pretty URL are in https://github.com/NCIOCPL/wcms-cts-term-map-gen/blob/master/pdq_index.js#L44. This section should be fleshed out more.
 
 ### HTML Generation Rules
 Currently only:
