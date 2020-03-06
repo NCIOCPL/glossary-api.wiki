@@ -32,7 +32,38 @@ For the purposes of the tables below:
 ### Pretty URL Generation Rules
 * Pretty Url Name fields cannot be longer than 75 characters. If the generated pretty url name is longer than 75 characters leave it null.
 * Pretty Url Name fields must be unique across the records with the same Dictionary, Audience and Language. (e.g. they must be unique with a www.cancer.gov dictionary). If it is not unique leave it null (for now...)
-* The rules for converting the Term Name into a pretty URL are in https://github.com/NCIOCPL/wcms-cts-term-map-gen/blob/master/pdq_index.js#L44. This section should be fleshed out more.
+* The process for converting the Term Name into a pretty URL uses the following steps:
+
+1. replace all sequences of one or more contiguous whitespace characters with a HYPHEN-MINUS (U+002D)
+2. replace each uppercase character with its lowercase equivalent
+3. replace each occurrence of Unicode GREEK SMALL LETTER ALPHA (U+03B1) with LATIN SMALL LETTER A (U+0061)
+4. replace each occurrence of Unicode GREEK SMALL LETTER BETA (U+03B2) with LATIN SMALL LETTER B (U+0062)
+5. replace each occurrence of Unicode GREEK SMALL LETTER MU (U+03BC) with LATIN SMALL LETTER U (U+0075)
+6. replace each of the following with HYPHEN-MINUS (U+002D):
+    * SEMICOLON (U+003B)
+    * LOW LINE (U+005F) (commonly referred to as "underscore")
+    * AMPERSAND (U+0026)
+    * EN DASH (U+2013)
+    * SOLIDUS (U+002F) (commonly referred to as "forward slash" or just "slash")
+7. remove each occurrence of the following characters:
+    * QUOTATION MARK (U+0022)
+    * COMMA (U+002C)
+    * PLUS SIGN (U+002B)
+    * LEFT PARENTHESIS (U+0028)
+    * RIGHT PARENTHESIS (U+0029)
+    * FULL STOP (U+002E) (commonly referred to as "period" in the US)
+    * FEMININE ORDINAL INDICATOR (U+00AA) (raised small a)
+    * APOSTROPHE (U+0027) (a.k.a. "single quote")
+    * RIGHT SINGLE QUOTATION MARK (U+2019) (frequently injected by Microsoft Word)
+    * LEFT SQUARE BRACKET (U+005B)
+    * RIGHT SQUARE BRACKET (U+005D)
+    * COLON (U+003A)
+    * FULLWIDTH COLON (U+FF1A)
+    * ASTERISK (U+002A)
+    * REVERSE SOLIDUS (U+005C) (commonly known as "backslash")
+8. convert the string to its NFKD normal form and remove any combining characters in the result
+9. replace any occurrences of PERCENT SIGN (U+0025) to the string pct (U+0070 U+0063 U+0074)
+
 
 ### HTML Generation Rules
 Currently only:
