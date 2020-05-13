@@ -78,7 +78,7 @@ curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: applic
         [{"term" : { "language" : "es" }},
         {"term" : { "dictionary" : "Cancer.gov" }},
         {"term": { "audience": "Patient"}},
-        {"match":{"term_name._autocomplete":"cutáneo"}}
+        {"match_phrase":{"term_name._autocomplete":"cutáneo"}}
         ],
          "must_not" :  {"prefix" : {"term_name" : "cutáneo"}}
       }
