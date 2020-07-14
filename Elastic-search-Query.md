@@ -251,7 +251,7 @@ curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: applic
 
 # 9 Exact match term_name
 ```
-{
+curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: application/x-ndjson'   -d '{
 
  "query": {
       "bool": {
