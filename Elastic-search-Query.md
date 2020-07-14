@@ -248,3 +248,21 @@ curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: applic
 , "_source": ["term_id", "language", "dictionary", "audience", "term_name", "definition", "pretty_url_name", "first_letter", "pronunciation"]
 }'
 ```
+
+# 9 Exact match term_name
+```
+{
+
+ "query": {
+      "bool": {
+        "must": 
+        [
+        {"term": { "language": "en"}},
+        {"term": { "audience": "Patient"}},
+        {"term": { "dictionary": "Cancer.gov"}},
+        { "term": { "term_name": "mk-0646"}}
+        ]
+    }}
+
+}
+```
