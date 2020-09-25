@@ -68,6 +68,7 @@ For the purposes of the tables below:
 ### HTML Generation Rules
 Currently only:
 * ExternalRef element gets marked up as a link (<a href=….) 
+* SummaryRef element gets marked up as a link (<a href=….) 
 
 ## Related Resources
 While the CDR has multiple Related Resource types, the API only has two object types. Each related resource has a RelatedResourceType which identifies the source CDR type.
