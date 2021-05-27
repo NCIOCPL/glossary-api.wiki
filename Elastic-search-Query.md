@@ -1,3 +1,4 @@
+_**[NOTE: WHEN WE UPGRADE TO ELASTICSEARCH 7.9 THE "/terms" PORTION OF THE URLS WILL NEED TO BE DROPPED]**_
 # 1. a-z list expand
 
 When expanding a letter, use this query, substituting:
@@ -161,7 +162,7 @@ Get a specific  term by concatenating the values for
 The values are separated by underscores (`_`) and all characters are lowercase.
 Get http request
 ```
-GET /glossaryv1/terms/43966_cancer.gov_en_patient
+curl /glossaryv1/terms/_doc/43966_cancer.gov_en_patient
 ```
 
 # 5. Get with fall back
@@ -239,7 +240,7 @@ curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: applic
         {"term": { "language": "en"}},
         {"term": { "audience": "Patient"}},
         {"term": { "dictionary": "Cancer.gov"}},
-        { "pretty_url_name": "stage-iv-lip-and-oral-cavity-cancer"}
+        {"term": { "pretty_url_name": "stage-iv-lip-and-oral-cavity-cancer"}}
         ]
     }}
 ,"sort": ["term_name"]
@@ -264,5 +265,5 @@ curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: applic
         ]
     }}
 
-}
+}'
 ```
