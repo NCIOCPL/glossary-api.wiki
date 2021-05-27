@@ -1,4 +1,4 @@
-_**[NOTE: WHEN WE UPGRADE TO ELASTICSEARCH 7.9 THE "/terms" PORTION OF THE URLS WILL NEED TO BE DROPPED]**_
+_**[NOTE: When we upgrade to ElasticSearch 7.9 the "/terms" portion of the URLs will need to be dropped]**_
 # 1. a-z list expand
 
 When expanding a letter, use this query, substituting:
