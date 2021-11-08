@@ -1,4 +1,3 @@
-_**[NOTE: When we upgrade to ElasticSearch 7.9 the "/terms" portion of the URLs will need to be dropped]**_
 # 1. a-z list expand
 
 When expanding a letter, use this query, substituting:
@@ -11,7 +10,7 @@ When expanding a letter, use this query, substituting:
 * For `_source`, a list of field names to be returned.
   * **_NOTE:_** Any fields that are enumerations MUST be returned as enumerations are not NULLABLE
 ```
-curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: application/x-ndjson'   -d '{
+curl -XPOST http://SERVER_NAME/glossaryv1/_search -H 'Content-Type: application/x-ndjson'   -d '{
     "query": {
       "bool": {
         "must": 
@@ -43,7 +42,7 @@ Use this query for autosuggest "Begins with", substituting
 * For `size`, the maximum number of results to return (default is 9999).
 * For `_source`, a list of field names to be returned. (This will probably be the list shown.)
 ```
-curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: application/x-ndjson'   -d '{
+curl -XPOST http://SERVER_NAME/glossaryv1/_search -H 'Content-Type: application/x-ndjson'   -d '{
   "query": {
     "bool" : {
       "must" : 
@@ -72,7 +71,7 @@ Use this query for autosuggest "Contains", substituting
 * For `size`, the maximum number of results to return (default is 9999).
 * For `_source`, a list of field names to be returned. (This will probably be the list shown.)
 ```
-curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: application/x-ndjson'   -d '{
+curl -XPOST http://SERVER_NAME/glossaryv1/_search -H 'Content-Type: application/x-ndjson'   -d '{
   "query": {
     "bool" : {
       "must" : 
@@ -104,7 +103,7 @@ Use this query for search "Begins with", substituting
 * For `size`, the maximum number of results to return (default is 9999).
 * For `_source`, a list of field names to be returned.
 ```
-curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: application/x-ndjson'   -d '{
+curl -XPOST http://SERVER_NAME/glossaryv1/_search -H 'Content-Type: application/x-ndjson'   -d '{
   "query": {
     "bool" : {
       "must" : 
@@ -133,7 +132,7 @@ Use this query for search "Contains", substituting
 * For `size`, the maximum number of results to return (default is 9999).
 * For `_source`, a list of field names to be returned.
 ```
-curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: application/x-ndjson'   -d '{
+curl -XPOST http://SERVER_NAME/glossaryv1/_search -H 'Content-Type: application/x-ndjson'   -d '{
   "query": {
     "bool" : {
       "must" : 
@@ -162,7 +161,7 @@ Get a specific  term by concatenating the values for
 The values are separated by underscores (`_`) and all characters are lowercase.
 Get http request
 ```
-curl /glossaryv1/terms/_doc/43966_cancer.gov_en_patient
+curl /glossaryv1/_doc/43966_cancer.gov_en_patient
 ```
 
 # 5. Get with fall back
@@ -174,7 +173,7 @@ Use this query to get all definitions for a term regardless of target audience a
 * For `from`, the zero-based offset into the list of results for the first one to return.
 * For `size`, the maximum number of results to return (default is 9999).
 ```
-curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: application/x-ndjson'   -d '{
+curl -XPOST http://SERVER_NAME/glossaryv1/_search -H 'Content-Type: application/x-ndjson'   -d '{
     "query": {
       "bool": {
         "must": 
@@ -191,7 +190,7 @@ curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: applic
 # 6. getAll
 
 ```
-curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: application/x-ndjson'   -d '{
+curl -XPOST http://SERVER_NAME/glossaryv1/_search -H 'Content-Type: application/x-ndjson'   -d '{
   "query": {
     "bool" : {
       "must" : 
@@ -216,7 +215,7 @@ Gets the total number of glossary terms matching the criteria, substituting
 
 This uses _count API of ES instead of _search API
 ```
-curl -XPOST http://SERVER_NAME/glossaryv1/terms/_count -H 'Content-Type: application/x-ndjson'   -d '{
+curl -XPOST http://SERVER_NAME/glossaryv1/_count -H 'Content-Type: application/x-ndjson'   -d '{
   "query": {
     "bool" : {
       "must" : 
@@ -232,7 +231,7 @@ curl -XPOST http://SERVER_NAME/glossaryv1/terms/_count -H 'Content-Type: applica
 
 # 8 Get by pretty_url_name
 ```
-curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: application/x-ndjson'   -d '{
+curl -XPOST http://SERVER_NAME/glossaryv1/_search -H 'Content-Type: application/x-ndjson'   -d '{
     "query": {
       "bool": {
         "must": 
@@ -252,7 +251,7 @@ curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: applic
 
 # 9 Exact match term_name
 ```
-curl -XPOST http://SERVER_NAME/glossaryv1/terms/_search -H 'Content-Type: application/x-ndjson'   -d '{
+curl -XPOST http://SERVER_NAME/glossaryv1/_search -H 'Content-Type: application/x-ndjson'   -d '{
 
  "query": {
       "bool": {
