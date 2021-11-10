@@ -12,3 +12,4 @@ See also:
 * [Elasticsearch sniffing best practices](https://www.elastic.co/blog/elasticsearch-sniffing-best-practices-what-when-why-how) (Includes information about the Docker scenario.)
 * [Elasticsearch HTTP settings](https://www.elastic.co/guide/en/elasticsearch/reference/7.9/modules-http.html#_http_settings)
 * [Elasticsearch Networking](https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-network.html)
+* [Issue #162](https://github.com/NCIOCPL/glossary-api/issues/162)
