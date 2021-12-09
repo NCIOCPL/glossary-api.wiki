@@ -6,7 +6,7 @@ Because we use the `SniffingConnectionPool` for our connections, Elasticsearch p
 
 The solution to this is to set `http.publish_host=localhost` via an environment variable on container start up. (Normally it defaults to the container's internal name `elasticsearch`, which is unavailable outside the container.
 
-**NOTE:** Historically, `http.publish_host` hasn't been completely reliable, which is why this is not our normal configuration. Additionally, `http.publish` may only be set to a single value, preventing it from being configured for both `elasticsearch` and `localhost`.
+**NOTE:** Historically, `http.publish_host` hasn't been completely reliable, which is why this is not our normal configuration. Additionally, `http. publish_host` may only be set to a single value, preventing it from being configured for both `elasticsearch` and `localhost`.
 
 See also:
 * [Elasticsearch sniffing best practices](https://www.elastic.co/blog/elasticsearch-sniffing-best-practices-what-when-why-how) (Includes information about the Docker scenario.)
